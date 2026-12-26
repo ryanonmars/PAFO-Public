@@ -166,7 +166,7 @@ h1 svg {
 }
 .platform h3 { margin: 2px 0 0; font-size: clamp(1.2rem, 1.82vw, 1.62rem); text-wrap: balance }
 .platform > p { color: var(--body); text-wrap: pretty }
-.platform > p:nth-of-type(2) { margin-bottom: 8px }
+.platform > p:last-of-type { margin-bottom: 8px }
 .platform strong { color: var(--ink) }
 .platform code {
   display: inline-block;
