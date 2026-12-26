@@ -105,8 +105,8 @@ h1 svg {
 }
 .watch { color: var(--ink); border-color: #b9c7b6 }
 .watch svg { width: 1.1em; fill: var(--teal) }
-.gallery { max-width: 1240px; width: 90%; margin: clamp(55px, 5.3vw, 96px) auto 0 }
-.gallery h2 {
+.downloads, .gallery { max-width: 1240px; width: 90%; margin: clamp(55px, 5.3vw, 96px) auto 0 }
+.downloads h2, .gallery h2 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -116,12 +116,87 @@ h1 svg {
   color: var(--teal);
   letter-spacing: .19em;
 }
-.gallery h2::before, .gallery h2::after {
+.downloads h2::before, .downloads h2::after, .gallery h2::before, .gallery h2::after {
   content: "";
   flex: 1;
   height: 1px;
   background: var(--rule);
 }
+.downloads { scroll-margin-top: 28px }
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.7vw, 24px);
+  margin-top: clamp(25px, 2.5vw, 42px);
+  text-align: left;
+}
+.platform {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(20px, 2.25vw, 34px);
+  border: 1px solid var(--rule);
+  border-radius: 21px;
+  background: #fffcf4;
+  box-shadow: 0 4px 0 #533d1910;
+}
+.platform-heading { display: flex; gap: 15px; align-items: center; margin-bottom: 3px }
+.platform-heading svg {
+  flex: none;
+  width: 55px;
+  height: 55px;
+  padding: 9px;
+  border-radius: 17px;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  background: #ffdfb6;
+}
+.platform:nth-child(2) svg { background: #cfe8d8 }
+.platform:nth-child(3) svg { background: #d2e6ed }
+.platform-heading p {
+  font-size: .76rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  color: var(--teal);
+}
+.platform h3 { margin: 2px 0 0; font-size: clamp(1.5rem, 2.23vw, 2.1rem) }
+.platform > p { color: var(--body); text-wrap: pretty }
+.platform > p:nth-of-type(2) { margin-bottom: 8px }
+.platform strong { color: var(--ink) }
+.platform code {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--ink);
+  background: #f6ead6;
+  font: .92em/1.5 Consolas, monospace;
+  user-select: all;
+}
+.platform .button { margin-top: auto; width: 100%; min-height: 52px; padding: 10px; font-size: 1rem }
+.platform .button span { font: 1.24em Arial, sans-serif }
+.release-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto 0;
+  gap: 2px 24px;
+  color: var(--body);
+  font-size: .94rem;
+}
+.release-info a, .pc-invite {
+  color: var(--teal);
+  padding-block: 8px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.pc-invite { align-self: center }
+.release-info a:hover, .pc-invite:hover { color: var(--ink) }
 .shots {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -218,6 +293,14 @@ button {
   .cover img { aspect-ratio: 2.04; object-position: center 62% }
   h1 { font-size: 7.3vw }
 }
+@media (max-width: 960px) {
+  .platforms { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; gap: 19px }
+  .platform { padding: 23px; gap: 12px }
+  .platform .button { max-width: 325px; align-self: center }
+  .platform h3 { font-size: 1.75rem }
+  .release-info { max-width: 530px }
+  .release-info span { width: 100%; margin-bottom: 6px }
+}
 @media (max-width: 760px) {
   .shots { grid-template-columns: 1fr; gap: 38px; max-width: 480px; margin-inline: auto }
   h3 { margin-top: 18px }
@@ -232,7 +315,13 @@ button {
   .intro p { font-size: 1.02rem; max-width: 24em; margin-top: 14px }
   .actions { flex-direction: column; align-items: center; gap: 13px }
   .button { width: min(100%, 275px); min-height: 53px; font-size: 1.02rem }
-  .gallery { margin-top: 44px }
+  .downloads, .gallery { margin-top: 44px }
+  .downloads h2 { gap: 12px; letter-spacing: .13em }
+  .platform { padding: 20px }
+  .platform-heading { gap: 12px }
+  .platform h3 { font-size: 1.6rem }
+  .release-info { gap: 0 17px }
+  .release-info span { font-size: .9rem; text-wrap: balance }
   .viewer-heading { padding: 8px 10px 8px 18px }
 }
 @media (prefers-reduced-motion: reduce) {
