@@ -45,7 +45,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
             Get PAFO
           </a>
-          <a class="button watch" href="assets/around-the-bend.mp4" aria-haspopup="dialog">
+          <a class="button watch" href="assets/unwind/skyfall-relay.mp4" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5q0-2.1 2-1L21 11q1.6 1 0 2L8 20.5q-2 1.1-2-1Z"/></svg>
             Watch gameplay
           </a>
@@ -132,12 +132,49 @@
   <dialog aria-labelledby="media-title">
     <div class="viewer">
       <div class="viewer-heading">
-        <h2 id="media-title">Around the Bend</h2>
+        <div class="media-info">
+          <h2 id="media-title" aria-live="polite"></h2>
+          <p class="world" hidden></p>
+        </div>
         <button type="button" class="close" aria-label="Close" autofocus>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
         </button>
       </div>
-      <video controls playsinline preload="none" aria-label="Around the Bend. A row of wooden dominoes falls in a mountain garden, resets and falls again, with the sound of each tile hitting the next."></video>
+      <div class="cinema" hidden>
+        <video controls playsinline preload="none"></video>
+        <div class="replays">
+          <div class="replay-heading">
+            <h3 id="replays-title">Unwind replays</h3>
+            <label><input type="checkbox" checked> Autoplay</label>
+          </div>
+          <nav aria-labelledby="replays-title">
+            <a href="assets/unwind/skyfall-relay.mp4" data-world="The Shattered Isles" data-description="Marbles and rattling dominoes cross five floating islands before fireworks light the sky.">
+              <img loading="lazy" src="assets/unwind/skyfall-relay.jpg" alt="">
+              <span>Skyfall Relay</span><time datetime="PT30S">0:30</time>
+            </a>
+            <a href="assets/unwind/unexpected-visitors.mp4" data-world="Mountain Sanctuary" data-description="A flying saucer, a crow and a ninja set off a rocket with a roar.">
+              <img loading="lazy" src="assets/unwind/unexpected-visitors.jpg" alt="">
+              <span>Unexpected Visitors</span><time datetime="PT19S">0:19</time>
+            </a>
+            <a href="assets/unwind/across-the-river.mp4" data-world="The Great Plateau" data-description="A wave of clicking dominoes travels over a stone arch and sets off six fountains.">
+              <img loading="lazy" src="assets/unwind/across-the-river.jpg" alt="">
+              <span>Across the River</span><time datetime="PT10S">0:10</time>
+            </a>
+            <a href="assets/unwind/the-last-domino.mp4" data-world="Mountain Sanctuary" data-description="The last tile releases a giant ball. A deep crash echoes as the stone courtyard breaks apart.">
+              <img loading="lazy" src="assets/unwind/the-last-domino.jpg" alt="">
+              <span>The Last Domino</span><time datetime="PT9S">0:09</time>
+            </a>
+            <a href="assets/unwind/the-mountain-awakens.mp4" data-world="The Great Plateau" data-description="A red marble rolls down from the temple and hits a target. Fireworks burst over the river.">
+              <img loading="lazy" src="assets/unwind/the-mountain-awakens.jpg" alt="">
+              <span>The Mountain Awakens</span><time datetime="PT16S">0:16</time>
+            </a>
+            <a href="assets/around-the-bend.mp4" data-world="Mountain Sanctuary" data-description="A row of wooden dominoes falls in a mountain garden, resets and falls again, with the sound of each tile hitting the next.">
+              <img loading="lazy" src="assets/unwind/around-the-bend.jpg" alt="">
+              <span>Around the Bend</span><time datetime="PT11S">0:11</time>
+            </a>
+          </nav>
+        </div>
+      </div>
       <img class="still" alt="" hidden>
       <div class="pager">
         <button type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>

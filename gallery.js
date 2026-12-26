@@ -2,7 +2,12 @@
   const viewer = document.querySelector('dialog');
   if (!viewer.showModal) return; // Links still open their original files.
 
-  const video = viewer.querySelector('video');
+  const cinema = viewer.querySelector('.cinema');
+  const video = cinema.querySelector('video');
+  const world = viewer.querySelector('.world');
+  const replays = [...cinema.querySelectorAll('nav a')];
+  const autoplay = cinema.querySelector('input');
+  let playing = 0;
   const title = viewer.querySelector('h2');
   const still = viewer.querySelector('.still');
   const pager = viewer.querySelector('.pager');
@@ -18,25 +23,46 @@
     pager.querySelector('span').textContent = (current + 1) + ' / ' + slides.length;
   }
 
-  function openMedia(link, action) {
+  function play(index) {
+    playing = index;
+    const replay = replays[index];
+    const name = replay.querySelector('span').textContent;
+    title.textContent = name;
+    world.textContent = replay.dataset.world;
+    video.setAttribute('aria-label', name + '. ' + replay.dataset.description);
+    replays.forEach(link => link.removeAttribute('aria-current'));
+    replay.setAttribute('aria-current', 'true');
+    replay.scrollIntoView({ block: 'nearest' });
+    video.src = replay.href;
+    video.play().catch(() => { /* Native controls remain available. */ });
+  }
+
+  function onActivate(link, action) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
       event.preventDefault();
-      const isMovie = link.classList.contains('watch');
-      still.hidden = pager.hidden = isMovie;
-      video.hidden = !isMovie;
       action();
-      viewer.showModal();
-      if (isMovie) video.play().catch(() => { /* Native controls remain available. */ });
     });
   }
 
-  const film = document.querySelector('.watch');
-  openMedia(film, () => {
-    title.textContent = 'Around the Bend';
-    video.src = film.href;
+  function openViewer(isMovie) {
+    still.hidden = pager.hidden = isMovie;
+    cinema.hidden = world.hidden = !isMovie;
+    viewer.showModal();
+  }
+
+  onActivate(document.querySelector('.watch'), () => {
+    openViewer(true);
+    play(0);
   });
-  slides.forEach((link, index) => openMedia(link, () => show(index)));
+  replays.forEach((link, index) => onActivate(link, () => play(index)));
+  video.addEventListener('ended', () => {
+    if (viewer.open && autoplay.checked && playing + 1 < replays.length) play(playing + 1);
+  });
+  slides.forEach((link, index) => onActivate(link, () => {
+    show(index);
+    openViewer(false);
+  }));
   pager.querySelectorAll('button').forEach((button, index) => {
     button.addEventListener('click', () => show(current + (index ? 1 : -1)));
   });

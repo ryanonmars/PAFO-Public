@@ -256,7 +256,7 @@ dialog::backdrop { background: #011e21db }
 .viewer-heading, .pager { display: flex; align-items: center; padding: 10px 16px }
 .viewer-heading { justify-content: space-between; padding-left: 22px }
 .viewer h2 { font-size: 1.35rem }
-dialog img, video {
+dialog .still, video {
   width: 100%;
   height: auto;
   display: block;
@@ -265,7 +265,86 @@ dialog img, video {
   object-fit: contain;
   background: #041c1d;
 }
-video { aspect-ratio: 1.6; max-height: calc(94dvh - 66px) }
+.media-info { text-align: left }
+.world { color: #b9d8cc; font-size: .9rem }
+.viewer-heading button { flex: none }
+.cinema {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19.5rem;
+  background: #041c1d;
+}
+.cinema video { aspect-ratio: 16/9; max-height: calc(94dvh - 80px); align-self: center }
+.replays {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: #0b3b3c;
+  padding: 0 10px;
+}
+.replay-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 6px;
+  min-height: 46px;
+}
+.replay-heading h3 {
+  color: #ffcf92;
+  text-transform: uppercase;
+  font: 650 .75rem/1.3 "DM Sans", system-ui, sans-serif;
+  letter-spacing: .12em;
+  margin: 0;
+}
+.replay-heading label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  font-size: .86rem;
+  cursor: pointer;
+}
+.replay-heading input { accent-color: #ffcf92; width: 17px; height: 17px; margin: 0 }
+.replays nav {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #6e9991 transparent;
+  padding: 0 0 8px;
+}
+.replays a {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: .94rem;
+  line-height: 1.25;
+  font-weight: 550;
+}
+.replays a + a { margin-top: 3px }
+.replays a:hover { background: #ffffff13 }
+.replays a[aria-current] { background: #ffcf92; color: var(--ink) }
+.replays a:focus-visible { outline-offset: -3px; outline-width: 3px }
+.replays img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px }
+.replays time { font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 450 }
+@media (max-width: 900px) and (orientation: portrait), (max-width: 519px) {
+  .cinema { grid-template-columns: 1fr }
+  .replays { max-height: calc(94dvh - 54vw - 80px); min-height: 116px }
+  .replays nav { flex: 0 1 auto }
+}
+@media (max-width: 900px) and (min-width: 520px) and (orientation: landscape) {
+  .cinema { grid-template-columns: minmax(0, 1fr) 15.5rem }
+  .replays a { grid-template-columns: 56px 1fr auto; gap: 7px; font-size: .85rem }
+  .replay-heading h3 { letter-spacing: .05em }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .cinema video { max-height: calc(94dvh - 66px) }
+  .world { display: none }
+  .viewer-heading { padding-block: 5px }
+}
 .pager { justify-content: center; gap: 28px }
 button {
   display: grid;
