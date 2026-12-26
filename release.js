@@ -4,7 +4,7 @@
     version: '0.4.37',
     build: 444,
     bytes: 81048577,
-    pcInvite: null
+    pcInvite: 'https://www.meta.com/s/5mCLFU3D1'
   };
   const base = 'https://github.com/ryanonmars/PAFO-Public/releases';
   const tag = `v${release.version}-alpha.${release.build}`;
