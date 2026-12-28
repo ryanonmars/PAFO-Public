@@ -1,9 +1,9 @@
 (() => {
   // Change these values together after checking the published Windows asset.
   const release = {
-    version: '0.4.57',
-    build: 466,
-    bytes: 156001421,
+    version: '0.4.60',
+    build: 470,
+    bytes: 166196368,
     pcInvite: 'https://www.meta.com/s/5mCLFU3D1'
   };
   const base = 'https://github.com/ryanonmars/PAFO-Public/releases';
