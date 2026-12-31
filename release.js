@@ -3,8 +3,7 @@
   const release = {
     version: '0.4.60',
     build: 470,
-    bytes: 166196368,
-    pcInvite: 'https://www.meta.com/s/5mCLFU3D1'
+    bytes: 166196368
   };
   const base = 'https://github.com/ryanonmars/PAFO-Public/releases';
   const tag = `v${release.version}-alpha.${release.build}`;
@@ -18,10 +17,4 @@
   const checksum = document.getElementById('checksum');
   checksum.href = asset + 'SHA256SUMS.txt';
   checksum.hidden = false;
-
-  if (release.pcInvite) {
-    const invite = document.querySelector('.pc-invite');
-    invite.href = release.pcInvite;
-    invite.hidden = false;
-  }
 })();

@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/pafo-icon.png">
   <link rel="preload" href="assets/Fraunces.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/DMSans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="release.js" defer></script>
+  <link rel="stylesheet" href="style.css?layout=2">
+  <script src="release.js?layout=2" defer></script>
   <script src="gallery.js" defer></script>
 </head>
 <body id="top">
@@ -70,33 +70,20 @@
         <article class="platform">
           <div class="platform-heading">
             <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path d="M19 30H7q-3 0-3-3V9q0-3 3-3h29q3 0 3 3v8M4 24h12m-2 6v6M9 36h9"/>
-              <path d="M21 34l1-7q.5-4 4-4h13q4 0 4.5 4l1 7q1 5-4 5h-2c-2.5 0-3-4-6-4s-3.5 4-6 4h-2q-4 0-3.5-5Z"/>
-            </svg>
-            <div><p>PCVR and desktop</p><h3>Meta Horizon Link</h3></div>
-          </div>
-          <p>Join the Rift Alpha and install PAFO through Meta Horizon Link on Windows. Both modes use the same installation.</p>
-          <p>For <strong>desktop</strong>, click the three-dot menu (⋯) beneath PAFO and select <strong>Start in Desktop Mode</strong>. No headset required.</p>
-          <p>For <strong>PCVR</strong>, connect your headset via Link or Air Link, then launch PAFO normally.</p>
-          <a class="button install pc-invite" hidden>Join Meta PC Alpha <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="platform">
-          <div class="platform-heading">
-            <svg viewBox="0 0 48 48" aria-hidden="true">
               <rect x="4" y="7" width="40" height="27" rx="4"/>
               <path d="M4 27h40M20 34l-1 6m9-6 1 6m-15 0h20"/>
               <path class="spark" d="M17 20v-5m5 5v-8m5 8 3-7"/>
             </svg>
-            <div><p>Direct download</p><h3>Windows</h3></div>
+            <div><p>Desktop and PCVR</p><h3>Windows</h3></div>
           </div>
-          <p>Download the ZIP from GitHub to play on 64-bit Windows with a mouse and keyboard. Desktop play requires no Meta software, account or headset.</p>
-          <p>Right-click the ZIP, choose <strong>Extract All</strong> and open <strong>PAFO.exe</strong>. For PCVR, connect your headset and run <code>.\PAFO.exe --vr</code> in PowerShell from the extracted folder.</p>
+          <p>Download the ZIP from GitHub and choose <strong>Extract All</strong>. For desktop play, open <strong>PAFO.exe</strong> on 64-bit Windows. No headset required.</p>
+          <p>For <strong>PCVR</strong>, connect your OpenXR headset and run <code>.\PAFO.exe --vr</code> in PowerShell from the folder containing the game. Quest users can connect with Quest Link or Air Link.</p>
           <a data-zip class="button install" href="https://github.com/ryanonmars/PAFO-Public/releases">Download Windows ZIP <span aria-hidden="true">↓</span></a>
         </article>
       </div>
       <div class="release-info">
         <span id="version">Windows x64 · Alpha</span>
-        <a id="release" href="https://github.com/ryanonmars/PAFO-Public/releases">Install guide &amp; release notes</a>
+        <a id="release" href="https://github.com/ryanonmars/PAFO-Public/releases">Release notes</a>
         <a id="checksum" hidden>SHA-256 checksum</a>
       </div>
     </section>
