@@ -1,9 +1,9 @@
 (() => {
   // Change these values together after checking the published Windows asset.
   const release = {
-    version: '0.4.60',
-    build: 470,
-    bytes: 166196368
+    version: '0.4.69',
+    build: 480,
+    bytes: 176933759
   };
   const base = 'https://github.com/ryanonmars/PAFO-Public/releases';
   const tag = `v${release.version}-alpha.${release.build}`;
