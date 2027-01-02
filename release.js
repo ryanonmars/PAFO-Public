@@ -13,7 +13,7 @@
   document.querySelectorAll('[data-zip]').forEach(link => { link.href = zip; });
   document.getElementById('version').textContent =
     `Windows x64 · Alpha ${release.version} (${release.build}) · ${size} MB`;
-  document.getElementById('release').href = `${base}/tag/${tag}`;
+  document.getElementById('release').href = asset + 'Release-Notes.txt';
   const checksum = document.getElementById('checksum');
   checksum.href = asset + 'SHA256SUMS.txt';
   checksum.hidden = false;
